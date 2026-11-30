@@ -1,7 +1,7 @@
 import plotly.express as px
 import streamlit as st
 
-from data import BLUE, LABELS, load_data
+from data import PURPLE, LABELS, load_data
 
 st.title("Exploratory Data Analysis :plate_with_cutlery:")
 st.write("Yelp restaurants and their average star ratings. "
@@ -21,13 +21,13 @@ st.header("How are ratings distributed?")
 left, right = st.columns(2)
 
 stars = train["stars"].value_counts().sort_index().reset_index()
-fig = px.bar(stars, x="stars", y="count", color_discrete_sequence=[BLUE],
+fig = px.bar(stars, x="stars", y="count", color_discrete_sequence=[PURPLE],
              labels={"stars": "Average rating (stars)", "count": "Restaurants"},
              title="Star ratings")
 left.plotly_chart(fig, width="stretch")
 
 classes = train["rating_class"].value_counts().reindex(LABELS).reset_index()
-fig = px.bar(classes, x="rating_class", y="count", color_discrete_sequence=[BLUE],
+fig = px.bar(classes, x="rating_class", y="count", color_discrete_sequence=[PURPLE],
              labels={"rating_class": "Rating class", "count": "Restaurants"},
              title="Rating classes the models predict (Low ≤ 2.5, Medium 3–3.5, High ≥ 4)")
 right.plotly_chart(fig, width="stretch")
@@ -37,7 +37,7 @@ st.header("What goes with higher ratings?")
 left, right = st.columns(2)
 
 price = train.groupby("price_range")["stars"].agg(["mean", "size"]).reset_index()
-fig = px.bar(price, x="price_range", y="mean", color_discrete_sequence=[BLUE],
+fig = px.bar(price, x="price_range", y="mean", color_discrete_sequence=[PURPLE],
              hover_data={"size": True},
              labels={"price_range": "Price range (1 = $, 4 = $$$$)", "mean": "Average rating",
                      "size": "Restaurants"},
@@ -46,7 +46,7 @@ fig.update_yaxes(range=[1, 5])
 left.plotly_chart(fig, width="stretch")
 
 chain = train.groupby("is_chain")["stars"].agg(["mean", "size"]).reset_index()
-fig = px.bar(chain, x="is_chain", y="mean", color_discrete_sequence=[BLUE],
+fig = px.bar(chain, x="is_chain", y="mean", color_discrete_sequence=[PURPLE],
              hover_data={"size": True},
              labels={"is_chain": "Part of a chain?", "mean": "Average rating", "size": "Restaurants"},
              title="Average rating: chain vs. independent")
@@ -60,7 +60,7 @@ options = ["cuisine", "service_format", "noise_level", "alcohol", "wifi", "attir
 column = st.selectbox("Attribute", options)
 by_attr = (train.groupby(column)["stars"].agg(["mean", "size"])
            .query("size >= 50").sort_values("mean").reset_index())
-fig = px.bar(by_attr, x="mean", y=column, orientation="h", color_discrete_sequence=[BLUE],
+fig = px.bar(by_attr, x="mean", y=column, orientation="h", color_discrete_sequence=[PURPLE],
              hover_data={"size": True},
              labels={"mean": "Average rating", column: "", "size": "Restaurants"},
              title=f"Average rating by {column} (groups with 50+ restaurants)")
@@ -74,7 +74,7 @@ left, right = st.columns(2)
 
 states = (train.groupby("state")["stars"].agg(["size", "mean"])
           .sort_values("size", ascending=False).head(12).reset_index())
-fig = px.bar(states, x="state", y="size", color_discrete_sequence=[BLUE],
+fig = px.bar(states, x="state", y="size", color_discrete_sequence=[PURPLE],
              hover_data={"mean": ":.2f"},
              labels={"state": "State", "size": "Restaurants", "mean": "Average rating"},
              title="Restaurants by state (top 12)")
@@ -82,7 +82,7 @@ left.plotly_chart(fig, width="stretch")
 
 sample = train.sample(5000, random_state=6021)
 fig = px.scatter_map(sample, lat="latitude", lon="longitude", color="stars",
-                     color_continuous_scale="Blues", zoom=2.5, height=420,
+                     color_continuous_scale="Purples", zoom=2.5, height=420,
                      hover_name="name", labels={"stars": "Stars"},
                      title="Random sample of 5,000 restaurants")
 right.plotly_chart(fig, width="stretch")

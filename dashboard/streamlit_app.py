@@ -17,6 +17,9 @@ pages = {
         st.Page("models/model_2.py", title="2. Poisson Regression", icon="📈"),
         st.Page("models/model_3.py", title="3. Multiclass Logistic", icon="🏆"),
     ],
+    "Results": [
+        st.Page("compare.py", title="Model Comparison", icon="⚖️"),
+    ],
 }
 
 pg = st.navigation(pages)

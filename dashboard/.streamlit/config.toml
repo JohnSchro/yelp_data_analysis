@@ -1,0 +1,12 @@
+# Purple / black / white theme for the whole app
+[theme]
+base = "light"
+primaryColor = "#A100FF"            # purple: buttons, sliders, selected items
+backgroundColor = "#FFFFFF"         # white page
+secondaryBackgroundColor = "#F3E8FF" # light purple: info boxes, inputs
+textColor = "#000000"               # black text
+
+[theme.sidebar]
+backgroundColor = "#000000"         # black sidebar
+textColor = "#FFFFFF"
+secondaryBackgroundColor = "#1F1F1F"

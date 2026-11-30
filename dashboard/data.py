@@ -18,10 +18,11 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 DATA_DIR = Path(__file__).parent / "data"
 SEED = 6021
 
-# Chart colors (used by every page so the dashboard looks consistent)
-BLUE = "#257de0"
-ORANGE = "#f47230"
-GRAY = "#9c9c9c"
+# Chart colors (purple / black / white theme, used by every page)
+PURPLE = "#A100FF"        # main color
+DARK_PURPLE = "#460073"   # highlights, e.g. the best model
+LIGHT_PURPLE = "#D7A6FF"
+GRAY = "#B3B3B3"
 
 # Rating classes (same cut points as the multiclass notebook)
 LABELS = ["Low", "Medium", "High"]  # Low <= 2.5, Medium 3-3.5, High >= 4

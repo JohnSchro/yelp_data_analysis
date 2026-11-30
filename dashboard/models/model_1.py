@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from data import (BLUE, LABELS, NUMS, baseline_scores, class_scores, fit_kmeans,
+from data import (GRAY, LABELS, LIGHT_PURPLE, PURPLE, NUMS, baseline_scores, class_scores, fit_kmeans,
                   kmeans_k_search, load_data)
 
 st.title("Model 1: K-means Clustering 🧩")
@@ -22,10 +22,10 @@ with st.spinner("Trying k = 2 to 8 (first load only, about 30 seconds)..."):
 best_k = int(search.loc[search["Silhouette"].idxmax(), "k"])
 
 left, right = st.columns(2)
-fig = px.line(search, x="k", y="Inertia", markers=True, color_discrete_sequence=[BLUE],
+fig = px.line(search, x="k", y="Inertia", markers=True, color_discrete_sequence=[PURPLE],
               title="Elbow method (lower inertia = tighter clusters)")
 left.plotly_chart(fig, width="stretch")
-fig = px.line(search, x="k", y="Silhouette", markers=True, color_discrete_sequence=[BLUE],
+fig = px.line(search, x="k", y="Silhouette", markers=True, color_discrete_sequence=[PURPLE],
               title=f"Silhouette score (higher is better; best k = {best_k})")
 right.plotly_chart(fig, width="stretch")
 
@@ -61,7 +61,7 @@ summary = profile.groupby("cluster").agg(
 
 left, right = st.columns(2)
 fig = px.bar(summary, x=summary["cluster"].astype(str), y="high_rating_share",
-             color_discrete_sequence=[BLUE],
+             color_discrete_sequence=[PURPLE],
              labels={"x": "Cluster", "high_rating_share": "Share rated 4+ stars"},
              title="Share of restaurants rated 4+ stars in each cluster")
 fig.add_hline(y=(train["rating_class"] == "High").mean(), line_dash="dash",
@@ -75,7 +75,7 @@ mix = mix.reset_index(names="cluster").melt(id_vars="cluster", var_name="Rating 
                                              value_name="Share")
 fig = px.bar(mix, x=mix["cluster"].astype(str), y="Share", color="Rating class",
              category_orders={"Rating class": LABELS},
-             color_discrete_sequence=["#9c9c9c", "#93c1f2", BLUE],
+             color_discrete_sequence=[GRAY, LIGHT_PURPLE, PURPLE],
              labels={"x": "Cluster"}, title="Rating class mix in each cluster")
 fig.update_yaxes(tickformat=".0%")
 fig.update_xaxes(type="category")

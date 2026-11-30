@@ -4,7 +4,7 @@ import plotly.express as px
 import streamlit as st
 from sklearn.metrics import confusion_matrix, mean_absolute_error, r2_score, root_mean_squared_error
 
-from data import BLUE, KMEANS_K, LABELS, class_scores, feature_names, fit_kmeans, fit_poisson, load_data
+from data import PURPLE, KMEANS_K, LABELS, class_scores, feature_names, fit_kmeans, fit_poisson, load_data
 
 st.title("Model 2: Poisson Regression 📈")
 st.write(
@@ -35,7 +35,7 @@ st.caption(f"On average the predicted rating is off by about "
 
 left, right = st.columns(2)
 plot_df = pd.DataFrame({"Actual stars": test["stars"], "Predicted stars": test_stars})
-fig = px.box(plot_df, x="Actual stars", y="Predicted stars", color_discrete_sequence=[BLUE],
+fig = px.box(plot_df, x="Actual stars", y="Predicted stars", color_discrete_sequence=[PURPLE],
              title="Predicted vs. actual rating (holdout)")
 fig.add_scatter(x=[1, 5], y=[1, 5], mode="lines", line=dict(dash="dash", color="gray"),
                 name="Perfect prediction")
@@ -45,7 +45,7 @@ left.plotly_chart(fig, width="stretch")
 left.caption(note)
 
 cm = confusion_matrix(test["rating_class"], test_pred, labels=LABELS, normalize="true")
-fig = px.imshow(cm, x=LABELS, y=LABELS, text_auto=".0%", color_continuous_scale="Blues",
+fig = px.imshow(cm, x=LABELS, y=LABELS, text_auto=".0%", color_continuous_scale="Purples",
                 labels=dict(x="Predicted class", y="Actual class", color="Share"),
                 title="Confusion matrix (each row adds to 100%)")
 right.plotly_chart(fig, width="stretch")
@@ -60,7 +60,7 @@ effects = pd.DataFrame({
 })
 top = pd.concat([effects.nlargest(10, "Change"), effects.nsmallest(10, "Change")])
 top = top.sort_values("Change")
-fig = px.bar(top, x="Change", y="Feature", orientation="h", color_discrete_sequence=[BLUE],
+fig = px.bar(top, x="Change", y="Feature", orientation="h", color_discrete_sequence=[PURPLE],
              labels={"Change": "Change in expected rating"},
              title="10 strongest positive and 10 strongest negative effects", height=600)
 fig.update_xaxes(tickformat="+.0%")
