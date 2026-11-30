@@ -1,25 +1,41 @@
-# 🎈 Blank app template
+# Yelp Restaurant Ratings Dashboard
 
-A simple Streamlit app template for you to modify!
+A Streamlit dashboard for our DS 6021 final project. It has four pages:
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+1. **Exploratory Data Analysis**: ratings, prices, chains, attributes and locations
+2. **Model 1: K-means clustering**: groups similar restaurants without using ratings
+3. **Model 2: Poisson regression**: predicts the star rating
+4. **Model 3: Multiclass logistic regression**: predicts Low / Medium / High directly (best model)
 
-### How to run it on your own machine
+Every model uses the same 45 features, trains on `data/restaurants_model_development.csv`
+and is scored on `data/restaurants_model_holdout.csv`, so the results are comparable.
 
-Prerequisite: install `uv` if you don't already have it.
+## Files
+
+| File | What it does |
+|---|---|
+| `streamlit_app.py` | Navigation only (the sidebar) |
+| `data.py` | Loads the data, defines the features, trains and caches the models |
+| `eda.py` | EDA page |
+| `models/model_1.py` | K-means page |
+| `models/model_2.py` | Poisson regression page |
+| `models/model_3.py` | Multiclass logistic page, plus the comparison of all models |
+
+## Run it
+
+With uv:
 
 ```
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
+uv sync
+uv run streamlit run streamlit_app.py
 ```
 
-1. Sync the dependencies
+Or with pip:
 
-   ```
-   $ uv sync
-   ```
+```
+pip install streamlit pandas plotly scikit-learn
+streamlit run streamlit_app.py
+```
 
-2. Run the app
-
-   ```
-   $ uv run streamlit run streamlit_app.py
-   ```
+Models train the first time a page opens (a few seconds each; the K-means page takes
+about 30 seconds the first time) and are cached after that.

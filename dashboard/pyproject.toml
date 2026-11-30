@@ -1,10 +1,13 @@
 [project]
 name = "blank-app-template"
 version = "0.1.0"
-description = "A simple Streamlit app template."
+description = "Yelp restaurant ratings dashboard (Streamlit)."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "pandas>=2.2",
+    "plotly>=6.0",
+    "scikit-learn>=1.7",
     "streamlit>=1.61.1",
 ]
 
